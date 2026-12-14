@@ -1,0 +1,571 @@
+import { useEffect, useState } from 'react'
+import portrait from './assets/pedro-machado.jpeg'
+import FluidBackground from './FluidBackground'
+import './PortfolioPage.css'
+
+type Language = 'pt' | 'en'
+
+const technologies = [
+  { pt: 'React', en: 'React', mark: 'R' },
+  { pt: 'TypeScript', en: 'TypeScript', mark: 'TS' },
+  { pt: 'JavaScript', en: 'JavaScript', mark: 'JS' },
+  { pt: 'Vite', en: 'Vite', mark: 'V' },
+  { pt: 'Python', en: 'Python', mark: 'Py' },
+  { pt: 'Java', en: 'Java', mark: 'J' },
+  { pt: 'ESP32', en: 'ESP32', mark: 'ESP' },
+  { pt: 'Arduino', en: 'Arduino', mark: 'A' },
+  { pt: 'C++', en: 'C++', mark: 'C++' },
+  { pt: 'CLP', en: 'PLC', mark: 'CLP' },
+  { pt: 'Ladder', en: 'Ladder', mark: 'L' },
+  { pt: 'RFID', en: 'RFID', mark: 'RF' },
+]
+
+const copy = {
+  pt: {
+    nav: [
+      ['Sobre', '#sobre'],
+      ['Áreas', '#stack'],
+      ['Projetos', '#projetos'],
+      ['Trajetória', '#trajetoria'],
+      ['Contato', '#contato'],
+    ],
+    eyebrow: 'ENGENHARIA DE SOFTWARE · WEB · ELETRÔNICA',
+    titleFirst: 'Pedro',
+    titleLast: 'Machado.',
+    intro:
+      'Construo experiências digitais e sistemas que conectam software ao mundo físico.',
+    summary:
+      'Estudante de Engenharia de Software no Inatel e Técnico em Eletrônica. Gosto de transformar ideias em produtos úteis — da interface ao circuito.',
+    projects: 'Explorar projetos',
+    about: 'Sobre mim',
+    aboutTitle: 'Software e hardware, no mesmo horizonte.',
+    aboutText:
+      'Minha formação em eletrônica me ensinou a entender como as coisas funcionam por dentro. Hoje, levo essa curiosidade para o desenvolvimento de software, criando projetos que unem interfaces, programação e sistemas embarcados.',
+    aboutSecond:
+      'Atualmente curso Engenharia de Software no Inatel e participo do Start_Inatel, compartilhando conhecimentos de programação e eletrônica em oficinas para estudantes.',
+    nowLabel: 'AGORA',
+    nowText: 'Engenharia de Software · Inatel',
+    basedLabel: 'BASEADO EM',
+    basedText: 'Minas Gerais, Brasil',
+    stackLabel: 'O QUE EU FAÇO',
+    stackTitle: 'Da interface ao circuito.',
+    specialties: [
+      {
+        number: '01',
+        title: 'Desenvolvimento web',
+        description:
+          'Interfaces acessíveis e responsivas, com atenção ao design e à experiência de quem usa.',
+        tags: 'React · TypeScript · JavaScript · CSS',
+      },
+      {
+        number: '02',
+        title: 'Sistemas embarcados',
+        description:
+          'Projetos com microcontroladores, sensores e comunicação entre componentes.',
+        tags: 'C/C++ · Arduino · ESP32 · RFID',
+      },
+      {
+        number: '03',
+        title: 'Eletrônica e automação',
+        description:
+          'Da montagem de circuitos ao controle e automação de sistemas.',
+        tags: 'Eletrônica · CLP · Ladder · PCB',
+      },
+    ],
+    projectsLabel: 'SELEÇÃO DE PROJETOS',
+    projectsTitle: 'Ideias que saíram do papel.',
+    projectCards: [
+      {
+        number: '01',
+        category: 'DESENVOLVIMENTO WEB · FREELANCE',
+        title: 'Restaurante Katana',
+        description:
+          'Meu primeiro projeto web freelance: uma presença digital feita para apresentar o restaurante e facilitar o contato com seus clientes.',
+        tags: ['Web', 'Freelance', '2026'],
+        live: 'Visitar projeto',
+        liveUrl: 'https://restaurantekatana.vercel.app',
+        source: 'Código-fonte',
+        sourceUrl: 'https://github.com/Pedro-Machado-dev/katana',
+      },
+      {
+        number: '02',
+        category: 'SISTEMAS EMBARCADOS · TCC',
+        title: 'Controle de acesso RFID',
+        description:
+          'Sistema baseado em ESP32 para controlar o acesso a máquinas por cartões RFID, com display, relógio em tempo real e acionamento por relé.',
+        tags: ['ESP32', 'RFID', 'Eletrônica'],
+        live: 'Ver no GitHub',
+        liveUrl:
+          'https://github.com/Pedro-Machado-dev/esp32-rfid-access-control',
+        source: '',
+        sourceUrl: '',
+      },
+      {
+        number: '03',
+        category: 'PROGRAMAÇÃO · PROJETO ACADÊMICO',
+        title: 'Pokédex em C++',
+        description:
+          'Aplicação acadêmica que organiza Pokémon, cidades e rotas usando estruturas de dados, árvores de busca e grafos.',
+        tags: ['C++', 'Estruturas de dados', 'Grafos'],
+        live: 'Ver no GitHub',
+        liveUrl: 'https://github.com/Pedro-Machado-dev/pokedex-cpp',
+        source: '',
+        sourceUrl: '',
+      },
+    ],
+    journeyLabel: 'TRAJETÓRIA',
+    journeyTitle: 'Aprendizado que vira prática.',
+    timeline: [
+      {
+        year: '2023',
+        title: 'Técnico em Eletrônica',
+        description: 'SENAI Pouso Alegre',
+      },
+      {
+        year: '2024',
+        title: 'Projeto de conclusão',
+        description: 'Controle de acesso com RFID e ESP32',
+      },
+      {
+        year: '2025',
+        title: 'Engenharia de Software',
+        description: 'Início da graduação no Inatel',
+      },
+      {
+        year: '2025',
+        title: 'Bolsista no Start_Inatel',
+        description: 'Oficinas de programação e eletrônica',
+      },
+      {
+        year: '2026',
+        title: 'Primeiro projeto web freelance',
+        description: 'Site do Restaurante Katana',
+      },
+    ],
+    contactLabel: 'PRÓXIMO PASSO',
+    contactTitle: 'Vamos construir algo?',
+    contactText:
+      'Estou aberto a oportunidades de estágio, projetos e conexões nas áreas de software, desenvolvimento web, eletrônica e sistemas embarcados.',
+    email: 'Enviar um e-mail',
+    footer: 'Feito por Pedro Machado',
+    portraitLabel: 'SOFTWARE × ELETRÔNICA',
+    portraitNote: 'Engenharia com curiosidade por tudo que conecta.',
+    technologiesLabel: 'TECNOLOGIAS E FERRAMENTAS',
+    menuLabel: 'Abrir navegação',
+    closeMenuLabel: 'Fechar navegação',
+    skip: 'Pular para o conteúdo',
+  },
+  en: {
+    nav: [
+      ['About', '#sobre'],
+      ['Focus', '#stack'],
+      ['Projects', '#projetos'],
+      ['Journey', '#trajetoria'],
+      ['Contact', '#contato'],
+    ],
+    eyebrow: 'SOFTWARE ENGINEERING · WEB · ELECTRONICS',
+    titleFirst: 'Pedro',
+    titleLast: 'Machado.',
+    intro:
+      'I build digital experiences and systems that connect software to the physical world.',
+    summary:
+      'Software Engineering student at Inatel and Electronics Technician. I enjoy turning ideas into useful products — from the interface to the circuit.',
+    projects: 'Explore projects',
+    about: 'About me',
+    aboutTitle: 'Software and hardware, in the same horizon.',
+    aboutText:
+      'My electronics background taught me to understand how things work from the inside. I now bring that curiosity to software development, building projects that bring together interfaces, programming, and embedded systems.',
+    aboutSecond:
+      'I am currently studying Software Engineering at Inatel and taking part in Start_Inatel, sharing programming and electronics knowledge through student workshops.',
+    nowLabel: 'CURRENTLY',
+    nowText: 'Software Engineering · Inatel',
+    basedLabel: 'BASED IN',
+    basedText: 'Minas Gerais, Brazil',
+    stackLabel: 'WHAT I DO',
+    stackTitle: 'From interface to circuit.',
+    specialties: [
+      {
+        number: '01',
+        title: 'Web development',
+        description:
+          'Accessible, responsive interfaces with care for design and the people using them.',
+        tags: 'React · TypeScript · JavaScript · CSS',
+      },
+      {
+        number: '02',
+        title: 'Embedded systems',
+        description:
+          'Projects with microcontrollers, sensors, and communication between components.',
+        tags: 'C/C++ · Arduino · ESP32 · RFID',
+      },
+      {
+        number: '03',
+        title: 'Electronics and automation',
+        description:
+          'From circuit assembly to system control and automation.',
+        tags: 'Electronics · PLC · Ladder · PCB',
+      },
+    ],
+    projectsLabel: 'SELECTED PROJECTS',
+    projectsTitle: 'Ideas brought to life.',
+    projectCards: [
+      {
+        number: '01',
+        category: 'WEB DEVELOPMENT · FREELANCE',
+        title: 'Restaurante Katana',
+        description:
+          'My first freelance web project: a digital presence designed to introduce the restaurant and make it easier for customers to get in touch.',
+        tags: ['Web', 'Freelance', '2026'],
+        live: 'Visit project',
+        liveUrl: 'https://restaurantekatana.vercel.app',
+        source: 'Source code',
+        sourceUrl: 'https://github.com/Pedro-Machado-dev/katana',
+      },
+      {
+        number: '02',
+        category: 'EMBEDDED SYSTEMS · CAPSTONE',
+        title: 'RFID access control',
+        description:
+          'An ESP32-based system that manages machine access with RFID cards, a display, a real-time clock, and relay control.',
+        tags: ['ESP32', 'RFID', 'Electronics'],
+        live: 'View on GitHub',
+        liveUrl:
+          'https://github.com/Pedro-Machado-dev/esp32-rfid-access-control',
+        source: '',
+        sourceUrl: '',
+      },
+      {
+        number: '03',
+        category: 'PROGRAMMING · ACADEMIC PROJECT',
+        title: 'Pokédex in C++',
+        description:
+          'An academic application for managing Pokémon, cities, and routes using data structures, search trees, and graphs.',
+        tags: ['C++', 'Data structures', 'Graphs'],
+        live: 'View on GitHub',
+        liveUrl: 'https://github.com/Pedro-Machado-dev/pokedex-cpp',
+        source: '',
+        sourceUrl: '',
+      },
+    ],
+    journeyLabel: 'JOURNEY',
+    journeyTitle: 'Learning put into practice.',
+    timeline: [
+      {
+        year: '2023',
+        title: 'Electronics Technician',
+        description: 'SENAI Pouso Alegre',
+      },
+      {
+        year: '2024',
+        title: 'Capstone project',
+        description: 'RFID and ESP32 access control',
+      },
+      {
+        year: '2025',
+        title: 'Software Engineering',
+        description: 'Started my degree at Inatel',
+      },
+      {
+        year: '2025',
+        title: 'Start_Inatel scholarship',
+        description: 'Programming and electronics workshops',
+      },
+      {
+        year: '2026',
+        title: 'First freelance web project',
+        description: 'Restaurante Katana website',
+      },
+    ],
+    contactLabel: 'WHAT’S NEXT',
+    contactTitle: 'Let’s build something.',
+    contactText:
+      'I am open to internship opportunities, projects, and connections in software, web development, electronics, and embedded systems.',
+    email: 'Send me an email',
+    footer: 'Made by Pedro Machado',
+    portraitLabel: 'SOFTWARE × ELECTRONICS',
+    portraitNote: 'Engineering, driven by curiosity about what connects.',
+    technologiesLabel: 'TECHNOLOGIES AND TOOLS',
+    menuLabel: 'Open navigation',
+    closeMenuLabel: 'Close navigation',
+    skip: 'Skip to content',
+  },
+} as const
+
+function PortfolioPage() {
+  const [language, setLanguage] = useState<Language>('pt')
+  const [menuOpen, setMenuOpen] = useState(false)
+  const text = copy[language]
+
+  useEffect(() => {
+    document.title =
+      language === 'pt'
+        ? 'Pedro Machado — Engenharia de Software e Eletrônica'
+        : 'Pedro Machado — Software Engineering and Electronics'
+    document.documentElement.lang = language === 'pt' ? 'pt-BR' : 'en'
+  }, [language])
+
+  return (
+    <div className="portfolio-preview">
+      <a className="portfolio-skip" href="#conteudo">
+        {text.skip}
+      </a>
+
+      <header className="portfolio-header">
+        <a className="portfolio-brand" href="#inicio" aria-label="Pedro Machado">
+          <span>
+            Pedro Machado
+            <small>SOFTWARE · ELETRÔNICA</small>
+          </span>
+        </a>
+
+        <button
+          aria-expanded={menuOpen}
+          aria-label={menuOpen ? text.closeMenuLabel : text.menuLabel}
+          className="portfolio-menu-toggle"
+          onClick={() => setMenuOpen(!menuOpen)}
+          type="button"
+        >
+          <span />
+          <span />
+        </button>
+
+        <nav
+          aria-label={language === 'pt' ? 'Navegação principal' : 'Main navigation'}
+          className={`portfolio-nav${menuOpen ? ' is-open' : ''}`}
+        >
+          {text.nav.map(([label, href]) => (
+            <a href={href} key={href} onClick={() => setMenuOpen(false)}>
+              {label}
+            </a>
+          ))}
+          <button
+            aria-label={
+              language === 'pt' ? 'Switch to English' : 'Mudar para português'
+            }
+            className="portfolio-language"
+            onClick={() => {
+              setLanguage(language === 'pt' ? 'en' : 'pt')
+              setMenuOpen(false)
+            }}
+            type="button"
+          >
+            {language === 'pt' ? 'EN' : 'PT'}
+          </button>
+        </nav>
+      </header>
+
+      <main id="conteudo">
+        <section className="portfolio-hero" id="inicio">
+          <FluidBackground />
+          <div className="portfolio-hero-inner">
+            <div className="portfolio-hero-copy">
+              <p className="portfolio-eyebrow">
+                <span className="portfolio-status-dot" />
+                {text.eyebrow}
+              </p>
+              <h1>
+                <span>{text.titleFirst}</span>
+                <span className="portfolio-outline">{text.titleLast}</span>
+              </h1>
+              <p className="portfolio-intro">{text.intro}</p>
+              <p className="portfolio-summary">{text.summary}</p>
+              <div className="portfolio-actions">
+                <a className="portfolio-button portfolio-button-primary" href="#projetos">
+                  {text.projects}
+                  <span aria-hidden="true">↘</span>
+                </a>
+                <a
+                  className="portfolio-button portfolio-button-secondary"
+                  href="https://www.linkedin.com/in/pedro-machado-dev/"
+                  rel="noreferrer"
+                  target="_blank"
+                >
+                  LinkedIn
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+              <div className="portfolio-hero-facts">
+                <div>
+                  <span>{text.nowLabel} / 01</span>
+                  <strong>{text.nowText}</strong>
+                </div>
+                <div>
+                  <span>{text.basedLabel} / 02</span>
+                  <strong>{text.basedText}</strong>
+                </div>
+              </div>
+            </div>
+
+            <aside className="portfolio-portrait" aria-label={text.portraitLabel}>
+              <div className="portfolio-portrait-grid" aria-hidden="true" />
+              <span className="portfolio-portrait-index">PROFILE // MG · BR</span>
+              <img
+                alt="Pedro Machado"
+                className="portfolio-portrait-photo"
+                src={portrait}
+              />
+              <div className="portfolio-portrait-caption">
+                <span>{text.portraitLabel}</span>
+                <p>{text.portraitNote}</p>
+              </div>
+            </aside>
+          </div>
+          <div className="portfolio-hero-foot" aria-hidden="true">
+            <span>BUILD</span>
+            <span>LEARN</span>
+            <span>CONNECT</span>
+          </div>
+        </section>
+
+        <section
+          aria-label={text.technologiesLabel}
+          className="portfolio-tech-strip"
+        >
+          <div className="portfolio-tech-row">
+            {technologies.map((technology) => (
+              <span className="portfolio-tech-item" key={technology.en}>
+                <span aria-hidden="true" className="portfolio-tech-mark">
+                  {technology.mark}
+                </span>
+                {technology[language]}
+              </span>
+            ))}
+          </div>
+        </section>
+
+        <section className="portfolio-section portfolio-about" id="sobre">
+          <div className="portfolio-section-heading">
+            <p className="portfolio-kicker">00 / {text.about}</p>
+            <h2>{text.aboutTitle}</h2>
+          </div>
+          <div className="portfolio-about-copy">
+            <p>{text.aboutText}</p>
+            <p>{text.aboutSecond}</p>
+          </div>
+        </section>
+
+        <section className="portfolio-section portfolio-specialties" id="stack">
+          <div className="portfolio-section-heading">
+            <p className="portfolio-kicker">01 / {text.stackLabel}</p>
+            <h2>{text.stackTitle}</h2>
+          </div>
+          <div className="portfolio-specialty-grid">
+            {text.specialties.map((item) => (
+              <article className="portfolio-specialty" key={item.number}>
+                <span className="portfolio-item-number">{item.number}</span>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+                <span className="portfolio-tags">{item.tags}</span>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="portfolio-section portfolio-projects" id="projetos">
+          <div className="portfolio-section-heading">
+            <p className="portfolio-kicker">02 / {text.projectsLabel}</p>
+            <h2>{text.projectsTitle}</h2>
+          </div>
+          <div className="portfolio-project-grid">
+            {text.projectCards.map((project) => (
+              <article className="portfolio-project" key={project.number}>
+                <div className="portfolio-project-art" aria-hidden="true">
+                  <span>{project.category}</span>
+                  <strong>{project.number}</strong>
+                  <i />
+                </div>
+                <div className="portfolio-project-content">
+                  <p className="portfolio-kicker">{project.category}</p>
+                  <h3>{project.title}</h3>
+                  <p className="portfolio-project-description">
+                    {project.description}
+                  </p>
+                  <div className="portfolio-project-tags">
+                    {project.tags.map((tag) => (
+                      <span key={tag}>{tag}</span>
+                    ))}
+                  </div>
+                  <div className="portfolio-project-links">
+                    <a href={project.liveUrl} rel="noreferrer" target="_blank">
+                      {project.live} <span aria-hidden="true">↗</span>
+                    </a>
+                    {project.sourceUrl && (
+                      <a
+                        href={project.sourceUrl}
+                        rel="noreferrer"
+                        target="_blank"
+                      >
+                        {project.source} <span aria-hidden="true">↗</span>
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="portfolio-section portfolio-journey" id="trajetoria">
+          <div className="portfolio-section-heading">
+            <p className="portfolio-kicker">03 / {text.journeyLabel}</p>
+            <h2>{text.journeyTitle}</h2>
+          </div>
+          <ol className="portfolio-timeline">
+            {text.timeline.map((item) => (
+              <li key={`${item.year}-${item.title}`}>
+                <span className="portfolio-timeline-year">{item.year}</span>
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                </div>
+                <span className="portfolio-timeline-mark" aria-hidden="true">
+                  ↗
+                </span>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="portfolio-contact" id="contato">
+          <div>
+            <p className="portfolio-kicker">04 / {text.contactLabel}</p>
+            <h2>{text.contactTitle}</h2>
+            <p>{text.contactText}</p>
+          </div>
+          <div className="portfolio-contact-links">
+            <a
+              className="portfolio-contact-email"
+              href="mailto:pedromara2709@gmail.com"
+            >
+              {text.email} <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              href="https://github.com/Pedro-Machado-dev"
+              rel="noreferrer"
+              target="_blank"
+            >
+              GitHub ↗
+            </a>
+            <a
+              href="https://www.linkedin.com/in/pedro-machado-dev/"
+              rel="noreferrer"
+              target="_blank"
+            >
+              LinkedIn ↗
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <footer className="portfolio-footer">
+        <a href="#inicio">Pedro Machado</a>
+        <span>{text.footer}</span>
+        <a href="#inicio" aria-label={language === 'pt' ? 'Voltar ao topo' : 'Back to top'}>
+          {language === 'pt' ? 'Voltar ao topo' : 'Back to top'} ↑
+        </a>
+      </footer>
+    </div>
+  )
+}
+
+export default PortfolioPage
