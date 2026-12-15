@@ -9,5 +9,4 @@ npm install
 npm run dev
 ```
 
-The redesign preview is available at `/nova-versao`. The existing starter page
-at `/` remains separate while the new version is being developed.
+The portfolio is available at `/` when running the development server.
