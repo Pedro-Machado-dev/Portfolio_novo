@@ -149,7 +149,7 @@ const copy = {
     email: 'Enviar um e-mail',
     footer: 'Feito por Pedro Machado',
     portraitLabel: 'SOFTWARE × ELETRÔNICA',
-    portraitNote: 'Engenharia com curiosidade por tudo que conecta.',
+    portraitNote: 'Learning and building.',
     technologiesLabel: 'TECNOLOGIAS E FERRAMENTAS',
     menuLabel: 'Abrir navegação',
     closeMenuLabel: 'Fechar navegação',
