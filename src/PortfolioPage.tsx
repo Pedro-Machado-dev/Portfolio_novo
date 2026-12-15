@@ -1,4 +1,6 @@
-import { useEffect, useState } from 'react'
+import emailjs from '@emailjs/browser'
+import { useEffect, useRef, useState } from 'react'
+import type { FormEvent } from 'react'
 import portrait from './assets/pedro-machado.jpeg'
 import FluidBackground from './FluidBackground'
 import './PortfolioPage.css'
@@ -73,6 +75,28 @@ const copy = {
     ],
     projectsLabel: 'SELEÇÃO DE PROJETOS',
     projectsTitle: 'Ideias que saíram do papel.',
+    hardwareLabel: 'HARDWARE & EMBARCADOS',
+    hardwareTitle: 'Mão na massa com hardware.',
+    hardwareProjects: [
+      {
+        eyebrow: 'TCC · SAFEGUARD',
+        title: 'Controle de Acesso RFID',
+        description:
+          'Meu projeto de conclusão do curso técnico: uma caixa de controle baseada em ESP32 que gerencia o acesso a máquinas por cartões RFID, com display LCD, relógio em tempo real e controle por relé para bloquear ou desbloquear equipamentos.',
+        image: '/rfid-tcc.jpg',
+        imageAlt: 'Display do sistema de controle de acesso RFID SafeGuard',
+        tags: ['ESP32', 'RFID', 'EEPROM', 'RTC', 'LCD', 'Relé'],
+      },
+      {
+        eyebrow: 'PRÁTICA DE ELETRÔNICA',
+        title: 'Montagem e Soldagem de PCB',
+        description:
+          'Exercício prático de fabricação de placa de circuito impresso e soldagem manual, montando componentes em uma PCB para aprimorar técnicas de montagem eletrônica.',
+        image: '/pcb-board.jpg',
+        imageAlt: 'Placa de circuito impresso montada e soldada à mão',
+        tags: ['PCB', 'Soldagem', 'Eletrônica', 'Componentes'],
+      },
+    ],
     projectCards: [
       {
         number: '01',
@@ -136,6 +160,11 @@ const copy = {
     journeyTitle: 'Aprendizado que vira prática.',
     timeline: [
       {
+        year: '2019–2025',
+        title: 'Curso de Inglês',
+        description: 'CNA · Pouso Alegre · 6 anos de formação',
+      },
+      {
         year: '2023',
         title: 'Técnico em Eletrônica',
         description: 'SENAI Pouso Alegre',
@@ -165,7 +194,15 @@ const copy = {
     contactTitle: 'Vamos construir algo?',
     contactText:
       'Estou aberto a oportunidades de estágio, projetos e conexões nas áreas de software, desenvolvimento web, eletrônica e sistemas embarcados.',
-    email: 'Enviar um e-mail',
+    location: 'Minas Gerais, Brasil',
+    nameLabel: 'Nome',
+    emailFieldLabel: 'E-mail',
+    messageLabel: 'Mensagem',
+    sendMessage: 'Enviar mensagem',
+    sendingMessage: 'Enviando...',
+    messageSent: 'Mensagem enviada com sucesso. Obrigado pelo contato!',
+    messageError:
+      'Não foi possível enviar. Tente novamente ou use um dos links de contato.',
     linkedinLabel: 'LinkedIn',
     resumeLabel: 'Baixar currículo',
     githubLabel: 'GitHub',
@@ -228,6 +265,28 @@ const copy = {
     ],
     projectsLabel: 'SELECTED PROJECTS',
     projectsTitle: 'Ideas brought to life.',
+    hardwareLabel: 'HARDWARE & EMBEDDED SYSTEMS',
+    hardwareTitle: 'Hands-on with hardware.',
+    hardwareProjects: [
+      {
+        eyebrow: 'CAPSTONE · SAFEGUARD',
+        title: 'RFID Access Control',
+        description:
+          'My electronics capstone: an ESP32-based control box that manages machine access with RFID cards, an LCD, a real-time clock, and a relay to lock or unlock equipment.',
+        image: '/rfid-tcc.jpg',
+        imageAlt: 'Display on the SafeGuard RFID access control system',
+        tags: ['ESP32', 'RFID', 'EEPROM', 'RTC', 'LCD', 'Relay'],
+      },
+      {
+        eyebrow: 'ELECTRONICS PRACTICE',
+        title: 'PCB Assembly and Soldering',
+        description:
+          'A hands-on printed circuit board fabrication and manual soldering exercise, assembling components on a PCB to improve electronics assembly skills.',
+        image: '/pcb-board.jpg',
+        imageAlt: 'Printed circuit board assembled and soldered by hand',
+        tags: ['PCB', 'Soldering', 'Electronics', 'Components'],
+      },
+    ],
     projectCards: [
       {
         number: '01',
@@ -291,6 +350,11 @@ const copy = {
     journeyTitle: 'Learning put into practice.',
     timeline: [
       {
+        year: '2019–2025',
+        title: 'English Course',
+        description: 'CNA · Pouso Alegre · 6 years of study',
+      },
+      {
         year: '2023',
         title: 'Electronics Technician',
         description: 'SENAI Pouso Alegre',
@@ -320,7 +384,15 @@ const copy = {
     contactTitle: 'Let’s build something.',
     contactText:
       'I am open to internship opportunities, projects, and connections in software, web development, electronics, and embedded systems.',
-    email: 'Send me an email',
+    location: 'Minas Gerais, Brazil',
+    nameLabel: 'Name',
+    emailFieldLabel: 'Email',
+    messageLabel: 'Message',
+    sendMessage: 'Send message',
+    sendingMessage: 'Sending...',
+    messageSent: 'Message sent successfully. Thank you for reaching out!',
+    messageError:
+      'Could not send your message. Please try again or use one of the contact links.',
     linkedinLabel: 'LinkedIn',
     resumeLabel: 'Download resume',
     githubLabel: 'GitHub',
@@ -336,7 +408,51 @@ const copy = {
 function PortfolioPage() {
   const [language, setLanguage] = useState<Language>('pt')
   const [menuOpen, setMenuOpen] = useState(false)
+  const [formStatus, setFormStatus] = useState<
+    'idle' | 'sending' | 'success' | 'error'
+  >('idle')
+  const contactFormRef = useRef<HTMLFormElement>(null)
   const text = copy[language]
+
+  async function handleContactSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+
+    const form = contactFormRef.current
+    const { VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID, VITE_EMAILJS_PUBLIC_KEY } =
+      import.meta.env
+
+    if (!form) {
+      console.error('Contact form is unavailable.')
+      setFormStatus('error')
+      return
+    }
+
+    if (
+      !VITE_EMAILJS_SERVICE_ID ||
+      !VITE_EMAILJS_TEMPLATE_ID ||
+      !VITE_EMAILJS_PUBLIC_KEY
+    ) {
+      console.error('EmailJS configuration is missing.')
+      setFormStatus('error')
+      return
+    }
+
+    setFormStatus('sending')
+
+    try {
+      await emailjs.sendForm(
+        VITE_EMAILJS_SERVICE_ID,
+        VITE_EMAILJS_TEMPLATE_ID,
+        form,
+        { publicKey: VITE_EMAILJS_PUBLIC_KEY },
+      )
+      form.reset()
+      setFormStatus('success')
+    } catch (error) {
+      console.error('EmailJS failed to send the contact message.', error)
+      setFormStatus('error')
+    }
+  }
 
   useEffect(() => {
     document.title =
@@ -593,9 +709,41 @@ function PortfolioPage() {
           </div>
         </section>
 
+        <section
+          aria-labelledby="portfolio-hardware-title"
+          className="portfolio-section portfolio-hardware"
+        >
+          <div className="portfolio-section-heading">
+            <p className="portfolio-kicker">03 / {text.hardwareLabel}</p>
+            <h2 id="portfolio-hardware-title">{text.hardwareTitle}</h2>
+          </div>
+          <div className="portfolio-hardware-list">
+            {text.hardwareProjects.map((project) => (
+              <article className="portfolio-hardware-card" key={project.title}>
+                <img
+                  alt={project.imageAlt}
+                  className="portfolio-hardware-image"
+                  loading="lazy"
+                  src={project.image}
+                />
+                <div className="portfolio-hardware-content">
+                  <p className="portfolio-kicker">{project.eyebrow}</p>
+                  <h3>{project.title}</h3>
+                  <p>{project.description}</p>
+                  <div className="portfolio-project-tags">
+                    {project.tags.map((tag) => (
+                      <span key={tag}>{tag}</span>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
         <section className="portfolio-section portfolio-journey" id="trajetoria">
           <div className="portfolio-section-heading">
-            <p className="portfolio-kicker">03 / {text.journeyLabel}</p>
+            <p className="portfolio-kicker">04 / {text.journeyLabel}</p>
             <h2>{text.journeyTitle}</h2>
           </div>
           <ol className="portfolio-timeline">
@@ -615,33 +763,59 @@ function PortfolioPage() {
         </section>
 
         <section className="portfolio-contact" id="contato">
-          <div>
-            <p className="portfolio-kicker">04 / {text.contactLabel}</p>
+          <div className="portfolio-contact-copy">
+            <p className="portfolio-kicker">05 / {text.contactLabel}</p>
             <h2>{text.contactTitle}</h2>
-            <p>{text.contactText}</p>
+            <p className="portfolio-contact-description">{text.contactText}</p>
+            <p className="portfolio-contact-location">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" />
+              </svg>
+              {text.location}
+            </p>
           </div>
-          <div className="portfolio-contact-links">
-            <a
-              className="portfolio-contact-email"
-              href="mailto:pedromara2709@gmail.com"
-            >
-              {text.email} <span aria-hidden="true">↗</span>
-            </a>
-            <a
-              href="https://github.com/Pedro-Machado-dev"
-              rel="noreferrer"
-              target="_blank"
-            >
-              GitHub ↗
-            </a>
-            <a
-              href="https://www.linkedin.com/in/pedro-machado-dev/"
-              rel="noreferrer"
-              target="_blank"
-            >
-              LinkedIn ↗
-            </a>
-          </div>
+          <form
+            className="portfolio-contact-form"
+            onSubmit={handleContactSubmit}
+            ref={contactFormRef}
+          >
+            <label htmlFor="contact-name">{text.nameLabel}</label>
+            <input
+              autoComplete="name"
+              id="contact-name"
+              name="from_name"
+              required
+              type="text"
+            />
+            <label htmlFor="contact-email">{text.emailFieldLabel}</label>
+            <input
+              autoComplete="email"
+              id="contact-email"
+              name="from_email"
+              required
+              type="email"
+            />
+            <label htmlFor="contact-message">{text.messageLabel}</label>
+            <textarea
+              id="contact-message"
+              name="message"
+              required
+              rows={6}
+            />
+            <button disabled={formStatus === 'sending'} type="submit">
+              {formStatus === 'sending' ? text.sendingMessage : text.sendMessage}
+            </button>
+            {formStatus === 'success' && (
+              <p aria-live="polite" className="portfolio-contact-status" role="status">
+                {text.messageSent}
+              </p>
+            )}
+            {formStatus === 'error' && (
+              <p aria-live="assertive" className="portfolio-contact-status is-error" role="alert">
+                {text.messageError}
+              </p>
+            )}
+          </form>
         </section>
       </main>
 
