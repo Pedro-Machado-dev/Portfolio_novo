@@ -119,17 +119,41 @@
   transition: color 160ms ease;
 }
 
-.portfolio-nav > a:hover,
-.portfolio-language:hover {
+.portfolio-nav > a:hover {
   color: var(--portfolio-accent-bright);
 }
 
 .portfolio-language {
-  min-width: 46px;
-  padding: 9px 10px;
+  display: inline-flex;
+  min-width: 90px;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 14px;
   border: 1px solid var(--portfolio-border);
-  background: transparent;
+  border-radius: 12px;
+  background: rgba(22, 22, 26, 0.82);
+  color: var(--portfolio-text);
   cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+  transition:
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.portfolio-language:hover {
+  transform: translateY(-1px);
+  border-color: rgba(240, 170, 60, 0.55);
+}
+
+.portfolio-language-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--portfolio-accent-bright);
 }
 
 .portfolio-menu-toggle {
@@ -155,46 +179,54 @@
   pointer-events: none;
 }
 
-.portfolio-tech-strip {
-  padding: 18px clamp(24px, 5vw, 82px);
-  border-top: 1px solid var(--portfolio-border);
-  border-bottom: 1px solid var(--portfolio-border);
-  background: rgba(16, 16, 18, 0.55);
-  backdrop-filter: blur(8px);
+.portfolio-tech-marquee {
+  overflow: hidden;
+  padding: 17px 0;
+  border-top: 1px solid rgba(61, 44, 23, 0.35);
+  border-bottom: 1px solid rgba(61, 44, 23, 0.35);
+  background: var(--portfolio-accent);
+  color: #3d2c17;
 }
 
-.portfolio-tech-row {
+.portfolio-tech-track {
   display: flex;
-  width: min(100%, 1380px);
-  align-items: center;
-  justify-content: space-between;
-  gap: clamp(12px, 1.5vw, 20px);
-  overflow-x: auto;
-  margin: 0 auto;
-  scrollbar-width: none;
+  width: max-content;
+  animation: portfolio-tech-scroll 32s linear infinite;
 }
 
-.portfolio-tech-row::-webkit-scrollbar {
-  display: none;
+.portfolio-tech-marquee:hover .portfolio-tech-track {
+  animation-play-state: paused;
+}
+
+.portfolio-tech-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
 }
 
 .portfolio-tech-item {
   display: inline-flex;
-  flex: 0 0 auto;
   align-items: center;
-  gap: 7px;
-  padding: 8px 0;
-  color: var(--portfolio-muted);
+  gap: clamp(18px, 2vw, 32px);
+  padding: 0 clamp(12px, 1.5vw, 24px);
   font-family: var(--mono);
   font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   line-height: 1;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
-.portfolio-tech-mark {
-  color: var(--portfolio-accent);
-  font-size: 10px;
-  font-weight: 700;
+.portfolio-tech-separator {
+  color: rgba(61, 44, 23, 0.7);
+  font-size: 12px;
+}
+
+@keyframes portfolio-tech-scroll {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 .portfolio-hero-inner {
@@ -328,10 +360,39 @@
   color: var(--portfolio-accent-bright);
 }
 
+.portfolio-social-link {
+  display: inline-flex;
+  width: 48px;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--portfolio-border);
+  color: var(--portfolio-text);
+  transition:
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.portfolio-social-link:hover {
+  transform: translateY(-2px);
+  border-color: var(--portfolio-accent);
+  color: var(--portfolio-accent-bright);
+}
+
+.portfolio-social-link svg {
+  width: 20px;
+  height: 20px;
+}
+
+.portfolio-social-link[href*="github.com"] svg {
+  filter: brightness(0) invert(1);
+}
+
 .portfolio-hero-facts {
   display: grid;
   max-width: 620px;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   margin-top: 40px;
   border-top: 1px solid var(--portfolio-border);
 }
@@ -342,11 +403,6 @@
   flex-direction: column;
   justify-content: center;
   gap: 5px;
-}
-
-.portfolio-hero-facts > div + div {
-  padding-left: 24px;
-  border-left: 1px solid var(--portfolio-border);
 }
 
 .portfolio-hero-facts span {
@@ -473,7 +529,20 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(260px, 0.8fr);
   gap: 60px;
-  background: #151612;
+  border-top-color: rgba(240, 170, 60, 0.32);
+  background-color: #493416;
+  background-image:
+    linear-gradient(rgba(240, 170, 60, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(240, 170, 60, 0.12) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.portfolio-about .portfolio-kicker {
+  color: var(--portfolio-accent-bright);
+}
+
+.portfolio-about .portfolio-section-heading h2 {
+  color: var(--portfolio-text);
 }
 
 .portfolio-about .portfolio-section-heading {
@@ -487,9 +556,10 @@
 
 .portfolio-about-copy {
   max-width: 600px;
-  color: var(--portfolio-muted);
-  font-size: 15px;
-  line-height: 1.9;
+  color: #f0e6d5;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.75;
 }
 
 .portfolio-about-copy p + p {
@@ -571,6 +641,15 @@
 .portfolio-project:hover {
   transform: translateY(-3px);
   border-color: rgba(228, 187, 123, 0.48);
+}
+
+.portfolio-project-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-bottom: 1px solid var(--portfolio-border);
+  object-fit: cover;
+  object-position: center;
 }
 
 .portfolio-project-art {
@@ -797,20 +876,6 @@
     gap: 16px;
   }
 
-  .portfolio-tech-row {
-    justify-content: flex-start;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .portfolio-tech-row::-webkit-scrollbar {
-    display: none;
-  }
-
-  .portfolio-tech-item {
-    font-size: 10px;
-  }
-
   .portfolio-about {
     grid-template-columns: 1fr 1fr;
     gap: 36px;
@@ -874,10 +939,6 @@
     padding: 64px 22px 26px;
   }
 
-  .portfolio-tech-strip {
-    padding: 14px 18px;
-  }
-
   .portfolio-hero-inner {
     grid-template-columns: 1fr;
     gap: 34px;
@@ -902,10 +963,6 @@
 
   .portfolio-hero-facts {
     margin-top: 28px;
-  }
-
-  .portfolio-hero-facts > div + div {
-    padding-left: 12px;
   }
 
   .portfolio-hero-facts strong {
@@ -998,5 +1055,9 @@
   .portfolio-preview *::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .portfolio-tech-track {
+    animation: none;
   }
 }

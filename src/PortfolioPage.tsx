@@ -6,18 +6,18 @@ import './PortfolioPage.css'
 type Language = 'pt' | 'en'
 
 const technologies = [
-  { pt: 'React', en: 'React', mark: 'R' },
-  { pt: 'TypeScript', en: 'TypeScript', mark: 'TS' },
-  { pt: 'JavaScript', en: 'JavaScript', mark: 'JS' },
-  { pt: 'Vite', en: 'Vite', mark: 'V' },
-  { pt: 'Python', en: 'Python', mark: 'Py' },
-  { pt: 'Java', en: 'Java', mark: 'J' },
-  { pt: 'ESP32', en: 'ESP32', mark: 'ESP' },
-  { pt: 'Arduino', en: 'Arduino', mark: 'A' },
-  { pt: 'C++', en: 'C++', mark: 'C++' },
-  { pt: 'CLP', en: 'PLC', mark: 'CLP' },
-  { pt: 'Ladder', en: 'Ladder', mark: 'L' },
-  { pt: 'RFID', en: 'RFID', mark: 'RF' },
+  { pt: 'React', en: 'React' },
+  { pt: 'TypeScript', en: 'TypeScript' },
+  { pt: 'JavaScript', en: 'JavaScript' },
+  { pt: 'Tailwind CSS', en: 'Tailwind CSS' },
+  { pt: 'Python', en: 'Python' },
+  { pt: 'Java', en: 'Java' },
+  { pt: 'ESP32', en: 'ESP32' },
+  { pt: 'Arduino', en: 'Arduino' },
+  { pt: 'C++', en: 'C++' },
+  { pt: 'CLP', en: 'PLC' },
+  { pt: 'Ladder', en: 'Ladder' },
+  { pt: 'RFID', en: 'RFID' },
 ]
 
 const copy = {
@@ -45,8 +45,7 @@ const copy = {
       'Atualmente curso Engenharia de Software no Inatel e participo do Start_Inatel, compartilhando conhecimentos de programação e eletrônica em oficinas para estudantes.',
     nowLabel: 'AGORA',
     nowText: 'Engenharia de Software · Inatel',
-    basedLabel: 'BASEADO EM',
-    basedText: 'Minas Gerais, Brasil',
+    technologiesLabel: 'LINGUAGENS E FERRAMENTAS',
     stackLabel: 'O QUE EU FAÇO',
     stackTitle: 'Da interface ao circuito.',
     specialties: [
@@ -81,6 +80,8 @@ const copy = {
         title: 'Restaurante Katana',
         description:
           'Meu primeiro projeto web freelance: uma presença digital feita para apresentar o restaurante e facilitar o contato com seus clientes.',
+        image: '/restaurante-katana-preview.png',
+        imageAlt: 'Prévia do site do Restaurante Katana',
         tags: ['Web', 'Freelance', '2026'],
         live: 'Visitar projeto',
         liveUrl: 'https://restaurantekatana.vercel.app',
@@ -89,10 +90,26 @@ const copy = {
       },
       {
         number: '02',
+        category: 'DESENVOLVIMENTO WEB · PORTFÓLIO',
+        title: 'Pedro Machado — Portfólio antigo',
+        description:
+          'Versão anterior do meu portfólio pessoal, com minha trajetória, habilidades e projetos.',
+        image: '/legacy-portfolio-preview.png',
+        imageAlt: 'Prévia do portfólio antigo de Pedro Machado',
+        tags: ['React', 'TypeScript', 'JavaScript'],
+        live: 'Visitar portfólio antigo',
+        liveUrl: 'https://www.pedromachado.dev/',
+        source: '',
+        sourceUrl: '',
+      },
+      {
+        number: '03',
         category: 'SISTEMAS EMBARCADOS · TCC',
         title: 'Controle de acesso RFID',
         description:
           'Sistema baseado em ESP32 para controlar o acesso a máquinas por cartões RFID, com display, relógio em tempo real e acionamento por relé.',
+        image: null,
+        imageAlt: '',
         tags: ['ESP32', 'RFID', 'Eletrônica'],
         live: 'Ver no GitHub',
         liveUrl:
@@ -101,11 +118,13 @@ const copy = {
         sourceUrl: '',
       },
       {
-        number: '03',
+        number: '04',
         category: 'PROGRAMAÇÃO · PROJETO ACADÊMICO',
         title: 'Pokédex em C++',
         description:
           'Aplicação acadêmica que organiza Pokémon, cidades e rotas usando estruturas de dados, árvores de busca e grafos.',
+        image: null,
+        imageAlt: '',
         tags: ['C++', 'Estruturas de dados', 'Grafos'],
         live: 'Ver no GitHub',
         liveUrl: 'https://github.com/Pedro-Machado-dev/pokedex-cpp',
@@ -147,10 +166,12 @@ const copy = {
     contactText:
       'Estou aberto a oportunidades de estágio, projetos e conexões nas áreas de software, desenvolvimento web, eletrônica e sistemas embarcados.',
     email: 'Enviar um e-mail',
+    linkedinLabel: 'LinkedIn',
+    resumeLabel: 'Baixar currículo',
+    githubLabel: 'GitHub',
     footer: 'Feito por Pedro Machado',
     portraitLabel: 'SOFTWARE × ELETRÔNICA',
     portraitNote: 'Learning and building.',
-    technologiesLabel: 'TECNOLOGIAS E FERRAMENTAS',
     menuLabel: 'Abrir navegação',
     closeMenuLabel: 'Fechar navegação',
     skip: 'Pular para o conteúdo',
@@ -179,8 +200,7 @@ const copy = {
       'I am currently studying Software Engineering at Inatel and taking part in Start_Inatel, sharing programming and electronics knowledge through student workshops.',
     nowLabel: 'CURRENTLY',
     nowText: 'Software Engineering · Inatel',
-    basedLabel: 'BASED IN',
-    basedText: 'Minas Gerais, Brazil',
+    technologiesLabel: 'LANGUAGES AND TOOLS',
     stackLabel: 'WHAT I DO',
     stackTitle: 'From interface to circuit.',
     specialties: [
@@ -215,6 +235,8 @@ const copy = {
         title: 'Restaurante Katana',
         description:
           'My first freelance web project: a digital presence designed to introduce the restaurant and make it easier for customers to get in touch.',
+        image: '/restaurante-katana-preview.png',
+        imageAlt: 'Preview of the Restaurante Katana website',
         tags: ['Web', 'Freelance', '2026'],
         live: 'Visit project',
         liveUrl: 'https://restaurantekatana.vercel.app',
@@ -223,10 +245,26 @@ const copy = {
       },
       {
         number: '02',
+        category: 'WEB DEVELOPMENT · PERSONAL PORTFOLIO',
+        title: "Pedro Machado's Legacy Portfolio",
+        description:
+          'The previous version of my personal portfolio, showcasing my journey, skills, and projects.',
+        image: '/legacy-portfolio-preview.png',
+        imageAlt: "Preview of Pedro Machado's legacy portfolio",
+        tags: ['React', 'TypeScript', 'JavaScript'],
+        live: 'Visit legacy portfolio',
+        liveUrl: 'https://www.pedromachado.dev/',
+        source: '',
+        sourceUrl: '',
+      },
+      {
+        number: '03',
         category: 'EMBEDDED SYSTEMS · CAPSTONE',
         title: 'RFID access control',
         description:
           'An ESP32-based system that manages machine access with RFID cards, a display, a real-time clock, and relay control.',
+        image: null,
+        imageAlt: '',
         tags: ['ESP32', 'RFID', 'Electronics'],
         live: 'View on GitHub',
         liveUrl:
@@ -235,11 +273,13 @@ const copy = {
         sourceUrl: '',
       },
       {
-        number: '03',
+        number: '04',
         category: 'PROGRAMMING · ACADEMIC PROJECT',
         title: 'Pokédex in C++',
         description:
           'An academic application for managing Pokémon, cities, and routes using data structures, search trees, and graphs.',
+        image: null,
+        imageAlt: '',
         tags: ['C++', 'Data structures', 'Graphs'],
         live: 'View on GitHub',
         liveUrl: 'https://github.com/Pedro-Machado-dev/pokedex-cpp',
@@ -281,10 +321,12 @@ const copy = {
     contactText:
       'I am open to internship opportunities, projects, and connections in software, web development, electronics, and embedded systems.',
     email: 'Send me an email',
+    linkedinLabel: 'LinkedIn',
+    resumeLabel: 'Download resume',
+    githubLabel: 'GitHub',
     footer: 'Made by Pedro Machado',
     portraitLabel: 'SOFTWARE × ELECTRONICS',
     portraitNote: 'Engineering, driven by curiosity about what connects.',
-    technologiesLabel: 'TECHNOLOGIES AND TOOLS',
     menuLabel: 'Open navigation',
     closeMenuLabel: 'Close navigation',
     skip: 'Skip to content',
@@ -347,9 +389,15 @@ function PortfolioPage() {
               setLanguage(language === 'pt' ? 'en' : 'pt')
               setMenuOpen(false)
             }}
+            title={
+              language === 'pt' ? 'Switch to English' : 'Mudar para português'
+            }
             type="button"
           >
-            {language === 'pt' ? 'EN' : 'PT'}
+            <svg aria-hidden="true" className="portfolio-language-icon" viewBox="0 0 24 24">
+              <use href="/icons.svg#language-icon" />
+            </svg>
+            <span>{language === 'pt' ? 'EN' : 'PT'}</span>
           </button>
         </nav>
       </header>
@@ -375,23 +423,46 @@ function PortfolioPage() {
                   <span aria-hidden="true">↘</span>
                 </a>
                 <a
-                  className="portfolio-button portfolio-button-secondary"
+                  aria-label={text.linkedinLabel}
+                  className="portfolio-social-link"
                   href="https://www.linkedin.com/in/pedro-machado-dev/"
                   rel="noreferrer"
                   target="_blank"
+                  title={text.linkedinLabel}
                 >
-                  LinkedIn
-                  <span aria-hidden="true">↗</span>
+                  <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <use href="/icons.svg#linkedin-icon" />
+                  </svg>
+                </a>
+                <a
+                  aria-label={text.resumeLabel}
+                  className="portfolio-social-link"
+                  href="https://www.pedromachado.dev/pedro-machado-resume.pdf"
+                  rel="noreferrer"
+                  target="_blank"
+                  title={text.resumeLabel}
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <use href="/icons.svg#resume-icon" />
+                  </svg>
+                </a>
+                <a
+                  aria-label={text.githubLabel}
+                  className="portfolio-social-link"
+                  href="https://github.com/Pedro-Machado-dev"
+                  rel="noreferrer"
+                  target="_blank"
+                  title={text.githubLabel}
+                >
+                  <svg aria-hidden="true" viewBox="0 0 19 19">
+                    <use href="/icons.svg#github-icon" />
+                  </svg>
                 </a>
               </div>
               <div className="portfolio-hero-facts">
                 <div>
                   <span>{text.nowLabel} / 01</span>
                   <strong>{text.nowText}</strong>
-                </div>
-                <div>
-                  <span>{text.basedLabel} / 02</span>
-                  <strong>{text.basedText}</strong>
                 </div>
               </div>
             </div>
@@ -419,16 +490,24 @@ function PortfolioPage() {
 
         <section
           aria-label={text.technologiesLabel}
-          className="portfolio-tech-strip"
+          className="portfolio-tech-marquee"
         >
-          <div className="portfolio-tech-row">
-            {technologies.map((technology) => (
-              <span className="portfolio-tech-item" key={technology.en}>
-                <span aria-hidden="true" className="portfolio-tech-mark">
-                  {technology.mark}
-                </span>
-                {technology[language]}
-              </span>
+          <div className="portfolio-tech-track">
+            {[0, 1].map((group) => (
+              <div
+                aria-hidden={group === 1}
+                className="portfolio-tech-group"
+                key={group}
+              >
+                {technologies.map((technology) => (
+                  <span className="portfolio-tech-item" key={technology.en}>
+                    {technology[language]}
+                    <span aria-hidden="true" className="portfolio-tech-separator">
+                      ✦
+                    </span>
+                  </span>
+                ))}
+              </div>
             ))}
           </div>
         </section>
@@ -469,11 +548,20 @@ function PortfolioPage() {
           <div className="portfolio-project-grid">
             {text.projectCards.map((project) => (
               <article className="portfolio-project" key={project.number}>
-                <div className="portfolio-project-art" aria-hidden="true">
-                  <span>{project.category}</span>
-                  <strong>{project.number}</strong>
-                  <i />
-                </div>
+                {project.image ? (
+                  <img
+                    alt={project.imageAlt}
+                    className="portfolio-project-image"
+                    loading="lazy"
+                    src={project.image}
+                  />
+                ) : (
+                  <div className="portfolio-project-art" aria-hidden="true">
+                    <span>{project.category}</span>
+                    <strong>{project.number}</strong>
+                    <i />
+                  </div>
+                )}
                 <div className="portfolio-project-content">
                   <p className="portfolio-kicker">{project.category}</p>
                   <h3>{project.title}</h3>
