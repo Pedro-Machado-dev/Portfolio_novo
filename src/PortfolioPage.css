@@ -772,6 +772,7 @@
   border: 1px solid var(--portfolio-border);
   border-radius: 16px;
   background: var(--portfolio-panel);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
 }
 
 .portfolio-hardware-card:nth-child(even) .portfolio-hardware-image {
@@ -795,19 +796,31 @@
   flex-direction: column;
   justify-content: center;
   padding: clamp(24px, 4vw, 56px);
+  border-left: 1px solid rgba(240, 170, 60, 0.2);
+  background:
+    radial-gradient(ellipse at 100% 0, rgba(240, 170, 60, 0.1), transparent 58%),
+    #191711;
+}
+
+.portfolio-hardware-card:nth-child(even) .portfolio-hardware-content {
+  border-right: 1px solid rgba(240, 170, 60, 0.2);
+  border-left: 0;
 }
 
 .portfolio-hardware-content h3 {
   margin-top: 10px;
-  font-size: clamp(19px, 2vw, 24px);
-  font-weight: 600;
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
 }
 
 .portfolio-hardware-content > p:not(.portfolio-kicker) {
   margin-top: 12px;
-  color: var(--portfolio-muted);
-  font-size: 13px;
-  line-height: 1.8;
+  color: #d7d2c8;
+  font-size: 15px;
+  line-height: 1.85;
+  letter-spacing: 0.005em;
 }
 
 .portfolio-hardware-content .portfolio-project-tags {
@@ -975,21 +988,82 @@
 }
 
 .portfolio-footer {
-  display: flex;
-  min-height: 76px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 14px clamp(24px, 5vw, 82px);
-  border-top: 1px solid var(--portfolio-border);
+  padding: 48px clamp(24px, 9.2vw, 165px) 18px;
   color: var(--portfolio-muted);
-  font-family: var(--mono);
-  font-size: 10px;
+  font-size: 15px;
 }
 
-.portfolio-footer > a:first-child,
-.portfolio-footer > a:last-child {
-  color: var(--portfolio-muted);
+.portfolio-footer-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  padding-bottom: 42px;
+}
+
+.portfolio-footer-identity > a {
+  color: var(--portfolio-text);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.portfolio-footer-identity > p {
+  max-width: 460px;
+  margin-top: 12px;
+  line-height: 1.8;
+}
+
+.portfolio-footer-details {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+
+.portfolio-footer-details > p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  line-height: 1.6;
+}
+
+.portfolio-footer-tech-list {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  color: var(--portfolio-text);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.portfolio-footer-tech {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.portfolio-footer-mark {
+  display: inline-grid;
+  min-width: 20px;
+  height: 20px;
+  place-items: center;
+  border-radius: 4px;
+  background: var(--portfolio-accent);
+  color: #20170b;
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.portfolio-footer-bottom {
+  padding-top: 28px;
+  border-top: 1px solid var(--portfolio-border);
+  color: var(--portfolio-soft);
+  text-align: center;
+  line-height: 1.6;
 }
 
 .portfolio-preview a:focus-visible,
@@ -1199,6 +1273,14 @@
 
   .portfolio-hardware-content {
     padding: 24px 20px;
+    border-top: 1px solid rgba(240, 170, 60, 0.2);
+    border-right: 0;
+    border-left: 0;
+  }
+
+  .portfolio-hardware-card:nth-child(even) .portfolio-hardware-content {
+    border-right: 0;
+    border-left: 0;
   }
 
   .portfolio-timeline h3 {
@@ -1216,9 +1298,37 @@
   }
 
   .portfolio-footer {
-    min-height: 70px;
-    padding-inline: 20px;
-    font-size: 9px;
+    padding: 38px 22px 18px;
+    font-size: 14px;
+  }
+
+  .portfolio-footer-main {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-bottom: 30px;
+  }
+
+  .portfolio-footer-identity > a {
+    font-size: 23px;
+  }
+
+  .portfolio-footer-details {
+    gap: 12px;
+  }
+
+  .portfolio-footer-details > p {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .portfolio-footer-tech-list {
+    gap: 10px 14px;
+  }
+
+  .portfolio-footer-bottom {
+    padding-top: 22px;
+    font-size: 12px;
   }
 }
 

@@ -7,6 +7,8 @@ import './PortfolioPage.css'
 
 type Language = 'pt' | 'en'
 
+const currentYear = new Date().getFullYear()
+
 const technologies = [
   { pt: 'React', en: 'React' },
   { pt: 'TypeScript', en: 'TypeScript' },
@@ -202,11 +204,14 @@ const copy = {
     sendingMessage: 'Enviando...',
     messageSent: 'Mensagem enviada com sucesso. Obrigado pelo contato!',
     messageError:
-      'Não foi possível enviar. Tente novamente ou use um dos links de contato.',
+      'Falha ao enviar. Confira sua conexão e a configuração de e-mail, e tente novamente.',
     linkedinLabel: 'LinkedIn',
     resumeLabel: 'Baixar currículo',
     githubLabel: 'GitHub',
-    footer: 'Feito por Pedro Machado',
+    footerRole: 'Estudante de Engenharia de Software & Técnico em Eletrônica',
+    footerBuiltWith: 'Construído com',
+    footerStyledWith: 'Estilizado com',
+    footerPublishedOn: 'Publicado na',
     portraitLabel: 'SOFTWARE × ELETRÔNICA',
     portraitNote: 'Learning and building.',
     menuLabel: 'Abrir navegação',
@@ -392,11 +397,14 @@ const copy = {
     sendingMessage: 'Sending...',
     messageSent: 'Message sent successfully. Thank you for reaching out!',
     messageError:
-      'Could not send your message. Please try again or use one of the contact links.',
+      'Message could not be sent. Check your connection and email setup, then try again.',
     linkedinLabel: 'LinkedIn',
     resumeLabel: 'Download resume',
     githubLabel: 'GitHub',
-    footer: 'Made by Pedro Machado',
+    footerRole: 'Software Engineering student & Electronics Technician',
+    footerBuiltWith: 'Built with',
+    footerStyledWith: 'Styled with',
+    footerPublishedOn: 'Deployed on',
     portraitLabel: 'SOFTWARE × ELECTRONICS',
     portraitNote: 'Engineering, driven by curiosity about what connects.',
     menuLabel: 'Open navigation',
@@ -820,11 +828,52 @@ function PortfolioPage() {
       </main>
 
       <footer className="portfolio-footer">
-        <a href="#inicio">Pedro Machado</a>
-        <span>{text.footer}</span>
-        <a href="#inicio" aria-label={language === 'pt' ? 'Voltar ao topo' : 'Back to top'}>
-          {language === 'pt' ? 'Voltar ao topo' : 'Back to top'} ↑
-        </a>
+        <div className="portfolio-footer-main">
+          <div className="portfolio-footer-identity">
+            <a href="#inicio">Pedro Machado</a>
+            <p>{text.footerRole}</p>
+          </div>
+          <div className="portfolio-footer-details">
+            <p>
+              <span>{text.footerBuiltWith}</span>
+              <span className="portfolio-footer-tech-list">
+                <span className="portfolio-footer-tech">
+                  <span className="portfolio-footer-mark">R</span>
+                  React
+                </span>
+                <span className="portfolio-footer-tech">
+                  <span className="portfolio-footer-mark">TS</span>
+                  TypeScript
+                </span>
+                <span className="portfolio-footer-tech">
+                  <span className="portfolio-footer-mark">V</span>
+                  Vite
+                </span>
+              </span>
+            </p>
+            <p>
+              <span>{text.footerStyledWith}</span>
+              <span className="portfolio-footer-tech-list">
+                <span className="portfolio-footer-tech">
+                  <span className="portfolio-footer-mark">CSS</span>
+                  CSS
+                </span>
+              </span>
+            </p>
+            <p>
+              <span>{text.footerPublishedOn}</span>
+              <span className="portfolio-footer-tech-list">
+                <span className="portfolio-footer-tech">
+                  <span className="portfolio-footer-mark">△</span>
+                  Vercel
+                </span>
+              </span>
+            </p>
+          </div>
+        </div>
+        <p className="portfolio-footer-bottom">
+          © {currentYear} Pedro Henrique Silva Machado.
+        </p>
       </footer>
     </div>
   )
