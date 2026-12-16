@@ -1128,17 +1128,17 @@
   height: 21px;
   flex: 0 0 21px;
   display: block;
+  color: var(--portfolio-accent);
 }
 
 .portfolio-footer-react {
-  color: #61dafb;
+  color: var(--portfolio-accent-bright);
 }
 
 .portfolio-footer-vercel {
-  width: 19px;
-  height: 18px;
-  flex-basis: 19px;
-  color: var(--portfolio-text);
+  width: 22px;
+  height: 22px;
+  flex-basis: 22px;
 }
 
 .portfolio-footer-bottom {
