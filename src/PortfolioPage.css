@@ -464,7 +464,7 @@
   height: 100%;
   object-fit: cover;
   object-position: center bottom;
-  transform: scale(1.12);
+  transform: scale(1.08);
   transform-origin: center bottom;
 }
 
@@ -1280,7 +1280,7 @@
 
   .portfolio-portrait-photo {
     object-position: center 75%;
-    transform: scale(1);
+    transform: scale(0.98);
   }
 
   .portfolio-hero-foot {
