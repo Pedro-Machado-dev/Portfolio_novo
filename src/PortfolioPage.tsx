@@ -160,7 +160,6 @@ const copy = {
     ],
     journeyLabel: 'TRAJETÓRIA',
     journeyTitle: 'Aprendizado que vira prática.',
-    timelineOrder: 'ORDEM CRONOLÓGICA · DO MAIS ANTIGO AO MAIS RECENTE',
     timeline: [
       {
         year: '2019–2025',
@@ -360,7 +359,6 @@ const copy = {
     ],
     journeyLabel: 'JOURNEY',
     journeyTitle: 'Learning put into practice.',
-    timelineOrder: 'CHRONOLOGICAL ORDER · EARLIEST TO LATEST',
     timeline: [
       {
         year: '2019–2025',
@@ -768,7 +766,6 @@ function PortfolioPage() {
             <p className="portfolio-kicker">04 / {text.journeyLabel}</p>
             <h2>{text.journeyTitle}</h2>
           </div>
-          <p className="portfolio-timeline-order">{text.timelineOrder}</p>
           <ol className="portfolio-timeline">
             {text.timeline.map((item, index) => (
               <li key={`${item.year}-${item.title}`}>

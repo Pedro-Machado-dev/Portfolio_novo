@@ -464,7 +464,7 @@
   height: 100%;
   object-fit: cover;
   object-position: center bottom;
-  transform: scale(1.2);
+  transform: scale(1.12);
   transform-origin: center bottom;
 }
 
@@ -851,14 +851,6 @@
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.portfolio-timeline-order {
-  margin: -24px 0 18px;
-  color: var(--portfolio-soft);
-  font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: 0.1em;
 }
 
 .portfolio-timeline li {
@@ -1288,7 +1280,7 @@
 
   .portfolio-portrait-photo {
     object-position: center 75%;
-    transform: scale(1.05);
+    transform: scale(1);
   }
 
   .portfolio-hero-foot {
@@ -1347,10 +1339,6 @@
     grid-template-columns: 66px minmax(0, 1fr) 24px;
     gap: 10px;
     padding: 16px;
-  }
-
-  .portfolio-timeline-order {
-    margin-top: -12px;
   }
 
   .portfolio-hardware-card {
