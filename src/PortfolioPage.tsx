@@ -194,7 +194,8 @@ const copy = {
       {
         year: '2026',
         title: 'Fábrica de Talentos — NG Dev',
-        description: 'Formação em desenvolvimento de software',
+        description:
+          'Formação com ênfase em telecomunicações e desenvolvimento de software',
       },
     ],
     contactLabel: 'PRÓXIMO PASSO',
@@ -392,7 +393,8 @@ const copy = {
       {
         year: '2026',
         title: 'NG Dev Talent Factory',
-        description: 'Software development training program',
+        description:
+          'Training focused on telecommunications and software development',
       },
     ],
     contactLabel: 'WHAT’S NEXT',
