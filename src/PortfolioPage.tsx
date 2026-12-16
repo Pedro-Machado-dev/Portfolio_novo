@@ -191,6 +191,11 @@ const copy = {
         title: 'Primeiro projeto web freelance',
         description: 'Site do Restaurante Katana',
       },
+      {
+        year: '2026',
+        title: 'Fábrica de Talentos — NG Dev',
+        description: 'Formação em desenvolvimento de software',
+      },
     ],
     contactLabel: 'PRÓXIMO PASSO',
     contactTitle: 'Vamos construir algo?',
@@ -383,6 +388,11 @@ const copy = {
         year: '2026',
         title: 'First freelance web project',
         description: 'Restaurante Katana website',
+      },
+      {
+        year: '2026',
+        title: 'NG Dev Talent Factory',
+        description: 'Software development training program',
       },
     ],
     contactLabel: 'WHAT’S NEXT',
@@ -771,6 +781,9 @@ function PortfolioPage() {
         </section>
 
         <section className="portfolio-contact" id="contato">
+          <span aria-hidden="true" className="portfolio-contact-watermark">
+            PM
+          </span>
           <div className="portfolio-contact-copy">
             <p className="portfolio-kicker">05 / {text.contactLabel}</p>
             <h2>{text.contactTitle}</h2>

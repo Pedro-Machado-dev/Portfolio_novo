@@ -828,63 +828,133 @@
 }
 
 .portfolio-timeline {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--portfolio-border);
   list-style: none;
 }
 
 .portfolio-timeline li {
   display: grid;
-  min-height: 82px;
-  grid-template-columns: 90px minmax(0, 1fr) 24px;
+  min-height: 132px;
+  grid-template-columns: 78px minmax(0, 1fr) 20px;
   align-items: center;
-  gap: 20px;
-  border-bottom: 1px solid var(--portfolio-border);
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--portfolio-border);
+  border-radius: 12px;
+  background: rgba(16, 16, 18, 0.72);
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.portfolio-timeline li:hover {
+  transform: translateY(-3px);
+  border-color: var(--portfolio-accent-bright);
+  background:
+    linear-gradient(135deg, rgba(240, 170, 60, 0.14), transparent 75%),
+    rgba(17, 17, 18, 0.96);
 }
 
 .portfolio-timeline-year {
   color: var(--portfolio-accent-bright);
   font-family: var(--mono);
   font-size: 11px;
+  transition: color 180ms ease;
 }
 
 .portfolio-timeline h3 {
   font-size: 16px;
+  transition: color 180ms ease;
+}
+
+.portfolio-timeline li:hover .portfolio-timeline-year,
+.portfolio-timeline li:hover h3 {
+  color: var(--portfolio-accent-bright);
 }
 
 .portfolio-timeline p {
   margin-top: 2px;
   color: var(--portfolio-muted);
   font-size: 12px;
+  transition: color 180ms ease;
+}
+
+.portfolio-timeline li:hover p {
+  color: var(--portfolio-text);
 }
 
 .portfolio-timeline-mark {
   color: var(--portfolio-soft);
   font-family: var(--mono);
   font-size: 13px;
+  transition:
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.portfolio-timeline li:hover .portfolio-timeline-mark {
+  transform: translate(2px, -2px);
+  color: var(--portfolio-accent-bright);
 }
 
 .portfolio-contact {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
   align-items: start;
   gap: 50px;
+  overflow: hidden;
   padding: 88px clamp(24px, 7.3vw, 120px);
-  border-top: 1px solid var(--portfolio-border);
-  background:
-    radial-gradient(ellipse at 100% 100%, rgba(209, 161, 94, 0.12), transparent 45%),
-    #151612;
+  background: var(--portfolio-accent);
+  color: #20170b;
+  isolation: isolate;
+}
+
+.portfolio-contact-watermark {
+  position: absolute;
+  z-index: 0;
+  right: 0;
+  bottom: 0.1em;
+  color: rgba(32, 23, 11, 0.13);
+  font-size: clamp(240px, 42vw, 560px);
+  font-weight: 900;
+  letter-spacing: -0.12em;
+  line-height: 0.85;
+  pointer-events: none;
+  user-select: none;
+}
+
+.portfolio-contact-copy,
+.portfolio-contact-form {
+  position: relative;
+  z-index: 1;
+}
+
+.portfolio-contact .portfolio-kicker {
+  color: rgba(32, 23, 11, 0.78);
 }
 
 .portfolio-contact h2 {
+  max-width: 760px;
   margin-top: 18px;
+  color: #20170b;
+  font-family: var(--sans);
+  font-size: clamp(48px, 7vw, 92px);
+  font-weight: 900;
+  letter-spacing: -0.08em;
+  line-height: 0.94;
+  text-transform: uppercase;
 }
 
 .portfolio-contact-description {
   max-width: 610px;
   margin-top: 18px;
-  color: var(--portfolio-muted);
+  color: rgba(32, 23, 11, 0.88);
   font-size: 14px;
   line-height: 1.8;
 }
@@ -894,7 +964,7 @@
   align-items: center;
   gap: 9px;
   margin-top: 20px !important;
-  color: var(--portfolio-accent-bright);
+  color: #20170b;
   font-size: 13px;
   font-weight: 600;
 }
@@ -915,7 +985,7 @@
   padding: 28px;
   border: 1px solid var(--portfolio-border);
   border-radius: 18px;
-  background: rgba(22, 22, 26, 0.82);
+  background: rgba(15, 20, 34, 0.9);
 }
 
 .portfolio-contact-form label {
@@ -1252,9 +1322,9 @@
   }
 
   .portfolio-timeline li {
-    grid-template-columns: 72px minmax(0, 1fr) 18px;
-    gap: 12px;
-    padding-block: 14px;
+    grid-template-columns: 66px minmax(0, 1fr) 18px;
+    gap: 10px;
+    padding: 16px;
   }
 
   .portfolio-hardware-card {
@@ -1291,6 +1361,21 @@
     grid-template-columns: 1fr;
     gap: 32px;
     padding: 72px 22px;
+  }
+
+  .portfolio-contact h2 {
+    font-size: clamp(42px, 11vw, 64px);
+  }
+
+  .portfolio-timeline {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .portfolio-contact-watermark {
+    right: 0;
+    bottom: 0.08em;
+    font-size: clamp(210px, 68vw, 300px);
   }
 
   .portfolio-contact-form {
