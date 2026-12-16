@@ -1,12 +1,12 @@
 # Pedro Machado — Portfolio
 
-Portfolio built with React, TypeScript, and Vite.
+Feito com React, TypeScript e Vite
 
-## Run locally
+
+## Para rodar localmente
 
 ```sh
 npm install
 npm run dev
 ```
 
-The portfolio is available at `/` when running the development server.
