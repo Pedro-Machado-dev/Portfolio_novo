@@ -775,6 +775,20 @@
   border-radius: 16px;
   background: var(--portfolio-panel);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+  transition:
+    border-color 220ms ease,
+    transform 220ms ease;
+}
+
+@media (hover: hover) {
+  .portfolio-hardware-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(240, 170, 60, 0.45);
+  }
+
+  .portfolio-hardware-card:hover .portfolio-hardware-image {
+    transform: scale(1.015);
+  }
 }
 
 .portfolio-hardware-card:nth-child(even) .portfolio-hardware-image {
@@ -791,6 +805,7 @@
   height: 100%;
   min-height: 300px;
   object-fit: cover;
+  transition: transform 280ms ease;
 }
 
 .portfolio-hardware-content {
@@ -838,10 +853,18 @@
   list-style: none;
 }
 
+.portfolio-timeline-order {
+  margin: -24px 0 18px;
+  color: var(--portfolio-soft);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
 .portfolio-timeline li {
   display: grid;
   min-height: 132px;
-  grid-template-columns: 78px minmax(0, 1fr) 20px;
+  grid-template-columns: 78px minmax(0, 1fr) 24px;
   align-items: center;
   gap: 16px;
   padding: 20px;
@@ -890,18 +913,10 @@
   color: var(--portfolio-text);
 }
 
-.portfolio-timeline-mark {
+.portfolio-timeline-number {
   color: var(--portfolio-soft);
   font-family: var(--mono);
-  font-size: 13px;
-  transition:
-    color 180ms ease,
-    transform 180ms ease;
-}
-
-.portfolio-timeline li:hover .portfolio-timeline-mark {
-  transform: translate(2px, -2px);
-  color: var(--portfolio-accent-bright);
+  font-size: 10px;
 }
 
 .portfolio-contact {
@@ -1329,9 +1344,13 @@
   }
 
   .portfolio-timeline li {
-    grid-template-columns: 66px minmax(0, 1fr) 18px;
+    grid-template-columns: 66px minmax(0, 1fr) 24px;
     gap: 10px;
     padding: 16px;
+  }
+
+  .portfolio-timeline-order {
+    margin-top: -12px;
   }
 
   .portfolio-hardware-card {

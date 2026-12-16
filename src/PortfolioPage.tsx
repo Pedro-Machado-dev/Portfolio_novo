@@ -111,8 +111,8 @@ const copy = {
         tags: ['Web', 'Freelance', '2026'],
         live: 'Visitar projeto',
         liveUrl: 'https://restaurantekatana.vercel.app',
-        source: 'Código-fonte',
-        sourceUrl: 'https://github.com/Pedro-Machado-dev/katana',
+        source: '',
+        sourceUrl: '',
       },
       {
         number: '02',
@@ -124,7 +124,7 @@ const copy = {
         imageAlt: 'Prévia do portfólio antigo de Pedro Machado',
         tags: ['React', 'TypeScript', 'JavaScript'],
         live: 'Visitar portfólio antigo',
-        liveUrl: 'https://www.pedromachado.dev/',
+        liveUrl: 'https://pedromachado1.vercel.app',
         source: '',
         sourceUrl: '',
       },
@@ -160,6 +160,7 @@ const copy = {
     ],
     journeyLabel: 'TRAJETÓRIA',
     journeyTitle: 'Aprendizado que vira prática.',
+    timelineOrder: 'ORDEM CRONOLÓGICA · DO MAIS ANTIGO AO MAIS RECENTE',
     timeline: [
       {
         year: '2019–2025',
@@ -310,8 +311,8 @@ const copy = {
         tags: ['Web', 'Freelance', '2026'],
         live: 'Visit project',
         liveUrl: 'https://restaurantekatana.vercel.app',
-        source: 'Source code',
-        sourceUrl: 'https://github.com/Pedro-Machado-dev/katana',
+        source: '',
+        sourceUrl: '',
       },
       {
         number: '02',
@@ -323,7 +324,7 @@ const copy = {
         imageAlt: "Preview of Pedro Machado's legacy portfolio",
         tags: ['React', 'TypeScript', 'JavaScript'],
         live: 'Visit legacy portfolio',
-        liveUrl: 'https://www.pedromachado.dev/',
+        liveUrl: 'https://pedromachado1.vercel.app',
         source: '',
         sourceUrl: '',
       },
@@ -359,6 +360,7 @@ const copy = {
     ],
     journeyLabel: 'JOURNEY',
     journeyTitle: 'Learning put into practice.',
+    timelineOrder: 'CHRONOLOGICAL ORDER · EARLIEST TO LATEST',
     timeline: [
       {
         year: '2019–2025',
@@ -573,7 +575,7 @@ function PortfolioPage() {
                 <a
                   aria-label={text.resumeLabel}
                   className="portfolio-social-link"
-                  href="https://www.pedromachado.dev/pedro-machado-resume.pdf"
+                  href="/pedro-machado-resume.pdf"
                   rel="noreferrer"
                   target="_blank"
                   title={text.resumeLabel}
@@ -766,16 +768,17 @@ function PortfolioPage() {
             <p className="portfolio-kicker">04 / {text.journeyLabel}</p>
             <h2>{text.journeyTitle}</h2>
           </div>
+          <p className="portfolio-timeline-order">{text.timelineOrder}</p>
           <ol className="portfolio-timeline">
-            {text.timeline.map((item) => (
+            {text.timeline.map((item, index) => (
               <li key={`${item.year}-${item.title}`}>
                 <span className="portfolio-timeline-year">{item.year}</span>
                 <div>
                   <h3>{item.title}</h3>
                   <p>{item.description}</p>
                 </div>
-                <span className="portfolio-timeline-mark" aria-hidden="true">
-                  ↗
+                <span className="portfolio-timeline-number" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
                 </span>
               </li>
             ))}
