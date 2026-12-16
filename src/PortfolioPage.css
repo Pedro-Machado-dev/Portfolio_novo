@@ -1123,18 +1123,22 @@
   white-space: nowrap;
 }
 
-.portfolio-footer-mark {
-  display: inline-grid;
-  min-width: 20px;
-  height: 20px;
-  place-items: center;
-  border-radius: 4px;
-  background: var(--portfolio-accent);
-  color: #20170b;
-  font-family: var(--mono);
-  font-size: 9px;
-  font-weight: 800;
-  line-height: 1;
+.portfolio-footer-icon {
+  width: 21px;
+  height: 21px;
+  flex: 0 0 21px;
+  display: block;
+}
+
+.portfolio-footer-react {
+  color: #61dafb;
+}
+
+.portfolio-footer-vercel {
+  width: 19px;
+  height: 18px;
+  flex-basis: 19px;
+  color: var(--portfolio-text);
 }
 
 .portfolio-footer-bottom {

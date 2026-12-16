@@ -9,6 +9,51 @@ type Language = 'pt' | 'en'
 
 const currentYear = new Date().getFullYear()
 
+const FooterReactIcon = () => (
+  <svg className="portfolio-footer-icon portfolio-footer-react" viewBox="-12 -12 24 24" aria-hidden="true">
+    <g fill="none" stroke="currentColor" strokeWidth="1.15">
+      <ellipse rx="10.5" ry="4" />
+      <ellipse rx="10.5" ry="4" transform="rotate(60)" />
+      <ellipse rx="10.5" ry="4" transform="rotate(120)" />
+    </g>
+    <circle r="1.8" fill="currentColor" />
+  </svg>
+)
+
+const FooterTypeScriptIcon = () => (
+  <svg className="portfolio-footer-icon" viewBox="0 0 24 24" aria-hidden="true">
+    <rect width="24" height="24" rx="3" fill="#3178C6" />
+    <path fill="#fff" d="M7.1 16.9v-8.4H3.8V6.7h8.5v1.8H9v8.4zm9.8.2c-2.1 0-3.5-1.1-3.6-2.8h2c.1.8.6 1.2 1.5 1.2.8 0 1.3-.4 1.3-1 0-.7-.7-.9-1.7-1.2-1.4-.4-2.7-1-2.7-2.5 0-1.5 1.3-2.5 3.2-2.5 2 0 3.2 1 3.3 2.6h-1.9c-.1-.7-.5-1.1-1.4-1.1-.7 0-1.2.3-1.2.9 0 .6.6.8 1.7 1.1 1.5.4 2.8 1 2.8 2.6 0 1.7-1.3 2.7-3.3 2.7z" />
+  </svg>
+)
+
+const FooterViteIcon = () => (
+  <svg className="portfolio-footer-icon" viewBox="0 0 32 32" aria-hidden="true">
+    <defs>
+      <linearGradient id="vite-gradient" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#bd34fe" />
+        <stop offset="1" stopColor="#ffb000" />
+      </linearGradient>
+    </defs>
+    <path fill="url(#vite-gradient)" d="M29.9 4.2 17.3 29.1c-.4.8-1.5.8-2 0L2.1 4.3c-.5-1 .5-2 1.5-1.6l11.8 4.5c.4.2.9.2 1.3 0L28.4 2.6c1-.4 2 .6 1.5 1.6z" />
+    <path fill="#fff" d="m22.1 11.9-8.7 10.6c-.4.5-1.2.2-1.1-.4l.8-5.5-4.3-.7c-.7-.1-.9-.9-.4-1.4l10.3-9.1c.5-.4 1.2.1 1 .7l-2 5.1 4.1.5c.7.1.9.9.3 1.2z" />
+  </svg>
+)
+
+const FooterCssIcon = () => (
+  <svg className="portfolio-footer-icon" viewBox="0 0 32 32" aria-hidden="true">
+    <path fill="#264de4" d="M4 2h24l-2.2 24.8L16 30l-9.8-3.2z" />
+    <path fill="#2965f1" d="M16 27.4V4.5h9.8l-1.9 20.2z" />
+    <path fill="#fff" d="M9 8h14l-.3 3.2H12.4l.3 3h10l-1 11-5.7 1.6-5.7-1.6-.4-4h3.2l.2 2 2.7.7 2.7-.7.3-3.2H10.4z" />
+  </svg>
+)
+
+const FooterVercelIcon = () => (
+  <svg className="portfolio-footer-icon portfolio-footer-vercel" viewBox="0 0 32 28" aria-hidden="true">
+    <path fill="currentColor" d="M16 2 30 27H2z" />
+  </svg>
+)
+
 const technologies = [
   { pt: 'React', en: 'React' },
   { pt: 'TypeScript', en: 'TypeScript' },
@@ -853,15 +898,15 @@ function PortfolioPage() {
               <span>{text.footerBuiltWith}</span>
               <span className="portfolio-footer-tech-list">
                 <span className="portfolio-footer-tech">
-                  <span className="portfolio-footer-mark">R</span>
+                  <FooterReactIcon />
                   React
                 </span>
                 <span className="portfolio-footer-tech">
-                  <span className="portfolio-footer-mark">TS</span>
+                  <FooterTypeScriptIcon />
                   TypeScript
                 </span>
                 <span className="portfolio-footer-tech">
-                  <span className="portfolio-footer-mark">V</span>
+                  <FooterViteIcon />
                   Vite
                 </span>
               </span>
@@ -870,7 +915,7 @@ function PortfolioPage() {
               <span>{text.footerStyledWith}</span>
               <span className="portfolio-footer-tech-list">
                 <span className="portfolio-footer-tech">
-                  <span className="portfolio-footer-mark">CSS</span>
+                  <FooterCssIcon />
                   CSS
                 </span>
               </span>
@@ -879,7 +924,7 @@ function PortfolioPage() {
               <span>{text.footerPublishedOn}</span>
               <span className="portfolio-footer-tech-list">
                 <span className="portfolio-footer-tech">
-                  <span className="portfolio-footer-mark">△</span>
+                  <FooterVercelIcon />
                   Vercel
                 </span>
               </span>
